@@ -5,7 +5,9 @@ import careertrack.entity.Application;
 import careertrack.service.ApplicationService;
 import jakarta.validation.Valid;
 
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
 import java.util.List;
 
 @RestController
@@ -19,36 +21,53 @@ public class ApplicationController {
         this.service = service;
     }
 
-    // Get all applications
     @GetMapping
-    public List<Application> getAllApplications() {
-        return service.getAllApplications();
+    public List<Application> getAllApplications(
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        return service.getAllApplications(email);
     }
 
-    // Get application by ID
     @GetMapping("/{id}")
-    public Application getApplicationById(@PathVariable Long id) {
-        return service.getApplicationById(id);
+    public Application getApplicationById(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        return service.getApplicationById(id, email);
     }
 
-    // Add application
-   @PostMapping
+    @PostMapping
     public Application addApplication(
-        @Valid @RequestBody Application application) {
-    return service.addApplication(application);
-}
+            @Valid @RequestBody Application application,
+            Authentication authentication) {
 
-    // Update application
-   @PutMapping("/{id}")
+        String email = authentication.getName();
+
+        return service.addApplication(application, email);
+    }
+
+    @PutMapping("/{id}")
     public Application updateApplication(
-        @PathVariable Long id,
-        @Valid @RequestBody Application application) {
-    return service.updateApplication(id, application);
-}
+            @PathVariable Long id,
+            @Valid @RequestBody Application application,
+            Authentication authentication) {
 
-    // Delete application
+        String email = authentication.getName();
+
+        return service.updateApplication(id, application, email);
+    }
+
     @DeleteMapping("/{id}")
-    public void deleteApplication(@PathVariable Long id) {
-        service.deleteApplication(id);
+    public void deleteApplication(
+            @PathVariable Long id,
+            Authentication authentication) {
+
+        String email = authentication.getName();
+
+        service.deleteApplication(id, email);
     }
 }
