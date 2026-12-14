@@ -28,3 +28,5 @@ frontend_backup/
 
 .env
 .env.*
+backend/error-log.txt
+error-log.txt

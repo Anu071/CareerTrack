@@ -3,6 +3,7 @@ package careertrack.controller;
 
 import careertrack.entity.User;
 import careertrack.service.UserService;
+import careertrack.service.JwtService;
 import careertrack.dto.LoginRequest;
 import careertrack.dto.LoginResponse;
 
@@ -17,9 +18,11 @@ import org.springframework.web.bind.annotation.*;
 public class AuthController {
 
     private final UserService userService;
+    private final JwtService jwtService;
 
-    public AuthController(UserService userService) {
+    public AuthController(UserService userService, JwtService jwtService) {
         this.userService = userService;
+        this.jwtService = jwtService;
     }
 
     // USER REGISTRATION API
@@ -53,9 +56,11 @@ public class AuthController {
                     request.getPassword()
             );
 
+            String token = jwtService.generateToken(user.getEmail());
+
             LoginResponse response = new LoginResponse(
                     "Login successful!",
-                    null,
+                    token,
                     user.getName(),
                     user.getEmail()
             );

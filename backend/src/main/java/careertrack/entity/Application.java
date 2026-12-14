@@ -30,6 +30,11 @@ public class Application {
     @NotBlank(message = "Application status is required")
     private String status;
 
+    // Each application belongs to one user
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "user_id")
+    private User user;
+
     public Application() {
     }
 
@@ -79,5 +84,13 @@ public class Application {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
     }
 }

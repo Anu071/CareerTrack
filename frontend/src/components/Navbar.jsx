@@ -1,5 +1,5 @@
 
-function Navbar() {
+function Navbar({ user, onLogout }) {
   return (
     <nav className="navbar">
       <div>
@@ -7,9 +7,20 @@ function Navbar() {
         <p>Job Application Tracker</p>
       </div>
 
-      <span className="navbar-tag">Track Your Career</span>
+      <div className="navbar-actions">
+        {user && (
+          <>
+            <span>Welcome, {user.name}</span>
+            <button type="button" onClick={onLogout}>
+              Logout
+            </button>
+          </>
+        )}
+
+        <span className="navbar-tag">Track Your Career</span>
+      </div>
     </nav>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
