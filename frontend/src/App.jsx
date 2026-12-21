@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react';
 
-import API from './api/ApplicationApi.js';
+import API from './api/applicationApi.js';
 import Navbar from './components/Navbar';
 import Dashboard from './components/Dashboard';
 import ApplicationForm from './components/ApplicationForm';
@@ -68,7 +68,6 @@ function App() {
   async function handleRegister(userData) {
     await API.post('/auth/register', userData);
 
-    // Switch to login after successful registration
     alert('Registration successful! Please login.');
   }
 
