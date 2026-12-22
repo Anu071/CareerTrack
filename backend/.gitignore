@@ -30,3 +30,5 @@ frontend_backup/
 .env.*
 backend/error-log.txt
 error-log.txt
+backend/startup-error.txt
+backend/startup-full.txt

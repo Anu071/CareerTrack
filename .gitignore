@@ -16,3 +16,6 @@ frontend_backup/
 *.log
 .DS_Store
 Thumbs.db
+
+backend/startup-error.txt
+backend/startup-full.txt
