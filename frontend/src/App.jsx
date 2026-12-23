@@ -67,7 +67,6 @@ function App() {
   // Register
   async function handleRegister(userData) {
     await API.post('/auth/register', userData);
-
     alert('Registration successful! Please login.');
   }
 
@@ -97,7 +96,9 @@ function App() {
   async function handleDeleteApplication(id) {
     try {
       await API.delete(`/applications/${id}`);
-      setApplications((prev) => prev.filter((app) => app.id !== id));
+      setApplications((prev) =>
+        prev.filter((app) => app.id !== id)
+      );
     } catch (err) {
       console.error('Delete Error:', err);
       alert('Unable to delete application.');

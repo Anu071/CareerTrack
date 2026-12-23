@@ -6,13 +6,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 15px;
   background: linear-gradient(135deg, #244b9b, #477de0);
   border-bottom: 1px solid #244b9b;
   box-shadow: 0 3px 15px rgba(20, 35, 70, 0.12);
   box-sizing: border-box;
 }
 
-/* Brand */
 .navbar-brand {
   display: flex;
   align-items: center;
@@ -21,34 +21,32 @@
 
 .navbar-brand-text h2 {
   margin: 0;
-  color: #ffffff;
+  color: #fff;
   font-size: 25px;
   font-weight: 800;
 }
 
 .navbar-brand-text p {
   margin: 5px 0 0;
-  color: #ffffff;
+  color: #fff;
   font-size: 13px;
 }
 
-/* Right section */
 .navbar-actions {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 30px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
 .navbar-profile {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex-shrink: 0;
+  min-width: 0;
 }
 
-/* Avatar */
 .navbar-avatar {
   width: 45px;
   height: 45px;
@@ -58,53 +56,51 @@
   flex-shrink: 0;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.2);
-  color: #ffffff;
+  color: #fff;
   font-size: 18px;
   font-weight: 700;
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
 
-/* Welcome and username */
 .navbar-welcome {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: flex-start;
-  min-width: 120px;
+  min-width: 0;
   gap: 5px;
-  flex-shrink: 0;
+}
+
+.navbar-welcome p,
+.navbar-welcome h3 {
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 150px;
 }
 
 .navbar-welcome p {
-  display: block;
-  margin: 0;
-  padding: 0;
-  color: #ffffff;
   font-size: 13px;
   font-weight: 500;
   line-height: 18px;
-  white-space: nowrap;
 }
 
 .navbar-welcome h3 {
-  display: block;
-  margin: 0;
-  padding: 0;
-  color: #ffffff;
   font-size: 16px;
   font-weight: 700;
   line-height: 20px;
-  white-space: nowrap;
 }
 
-/* Logout */
 .navbar-logout {
   padding: 11px 20px;
   flex-shrink: 0;
   border: 1px solid rgba(255, 255, 255, 0.7);
   border-radius: 9px;
   background: transparent;
-  color: #ffffff;
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
@@ -112,7 +108,7 @@
 }
 
 .navbar-logout:hover {
-  background: #ffffff;
+  background: #fff;
   color: #244b9b;
 }
 
@@ -120,11 +116,23 @@
   margin-left: 5px;
 }
 
-/* Mobile responsive */
+/* Tablet */
+@media (max-width: 768px) {
+  .navbar {
+    padding: 14px 20px;
+  }
+
+  .navbar-actions {
+    gap: 15px;
+  }
+}
+
+/* Mobile */
 @media (max-width: 600px) {
   .navbar {
-    padding: 12px 15px;
-    gap: 10px;
+    min-height: 72px;
+    padding: 12px;
+    gap: 8px;
   }
 
   .navbar-brand-text h2 {
@@ -132,40 +140,111 @@
   }
 
   .navbar-brand-text p {
-    font-size: 10px;
+    font-size: 9px;
   }
 
   .navbar-actions {
+    gap: 8px;
+  }
+
+  .navbar-profile {
+    gap: 6px;
+  }
+
+  .navbar-avatar {
+    width: 32px;
+    height: 32px;
+    font-size: 13px;
+  }
+
+  .navbar-welcome {
+    gap: 2px;
+  }
+
+  .navbar-welcome p {
+    font-size: 9px;
+    line-height: 13px;
+  }
+
+  .navbar-welcome h3 {
+    font-size: 11px;
+    line-height: 15px;
+    max-width: 65px;
+  }
+
+  .navbar-logout {
+    padding: 8px 9px;
+    font-size: 10px;
+  }
+
+  .navbar-logout span {
+    margin-left: 2px;
+  }
+}
+
+
+@media (max-width: 600px) {
+  .navbar {
+    width: 100%;
+    min-height: auto;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .navbar-brand {
+    width: 100%;
+  }
+
+  .navbar-brand-text h2 {
+    font-size: 20px;
+  }
+
+  .navbar-brand-text p {
+    font-size: 11px;
+  }
+
+  .navbar-actions {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     gap: 10px;
   }
 
   .navbar-profile {
-    gap: 7px;
+    min-width: 0;
+    gap: 8px;
   }
 
   .navbar-avatar {
-    width: 34px;
-    height: 34px;
+    width: 35px;
+    height: 35px;
     font-size: 14px;
   }
 
   .navbar-welcome {
-    min-width: 75px;
+    min-width: 0;
     gap: 3px;
   }
 
   .navbar-welcome p {
-    font-size: 10px;
-    line-height: 14px;
+    font-size: 11px;
+    line-height: 15px;
   }
 
   .navbar-welcome h3 {
-    font-size: 12px;
-    line-height: 16px;
+    font-size: 13px;
+    line-height: 17px;
+    max-width: 130px;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .navbar-logout {
-    padding: 8px 10px;
-    font-size: 11px;
+    padding: 9px 13px;
+    font-size: 12px;
   }
 }
